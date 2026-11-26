@@ -1,6 +1,6 @@
 name: algotiqa
 title: Algotiqa
-version: dev
+version: 0.9.7
 start_page: home.adoc
 asciidoc:
   attributes:
