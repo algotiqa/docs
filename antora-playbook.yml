@@ -6,7 +6,9 @@ content:
   sources:
   - url: https://github.com/algotiqa/docs.git
     branches: HEAD
-    tags: v0.9.6
+    tags:
+    - v0.9.6
+    - v0.9.7
 ui:
   bundle:
     url: ui
