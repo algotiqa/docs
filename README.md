@@ -40,8 +40,9 @@ Simply stated, the **Algotiqa** platform will try to address all pain points of 
 
 ## Demo server
 
-There is a demo server [here](https://demo.algotiqa.com:8443/) that you can use to play with the platform. 
-A new account can be created directly from the login page.
+There is a demo server [here](https://demo.algotiqa.com:8443/) that you can use to play with the platform. This server is populated with metrics of a few real trading systems, so you have something to watch. The credentials of the demo account are **demo** / **Algo$demo** . Please, use this account just to view the capabilities: don't modify or delete the content there (the account is read+write). 
+
+If you want to experiment creating objects, you can create a new account. Custom accounts can be created directly from the login page.
 
 
 ## Current status
