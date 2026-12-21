@@ -24,3 +24,19 @@ When importing the projects into your IDE, make sure to override the following v
 |<get secret from keycloak>
 |===
 
+== Modes
+
+These conditions define the trading mode of a trading system:
+
+|===
+|Mode | Conditions
+
+|Development
+|finalized = false
+
+|Trading
+|finalized = true AND trading = true
+
+|Archive
+|finalized = true AND trading = false
+|===

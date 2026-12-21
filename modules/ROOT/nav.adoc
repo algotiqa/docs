@@ -1,17 +1,17 @@
 //=======================================================================================
 
-* Tutorials
-** xref:tutorial/video-tutorial.adoc[]
-
-//=======================================================================================
-
 * Installation and deployment
 ** xref:deployment/local.adoc[]
 ** xref:deployment/cluster.adoc[]
 
 //=======================================================================================
 
-* xref:concept/main.adoc[]
+* Core concepts
+** xref:concept/trading-systems.adoc[]
+** xref:concept/connections.adoc[]
+** xref:concept/data-products.adoc[]
+** xref:concept/broker-products.adoc[]
+** xref:concept/external-systems.adoc[]
 
 //=======================================================================================
 
@@ -21,8 +21,6 @@
 ** Portfolios
 *** xref:user/portfolio/list.adoc[]
 *** xref:user/portfolio/create.adoc[]
-** Exporting data
-*** xref:user/exporting-data/tradestation.adoc[]
 ** Tools
 *** xref:user/tool/market-analysis.adoc[]
 
@@ -32,6 +30,17 @@
 ** xref:admin/architecture.adoc[]
 ** xref:admin/keycloak.adoc[]
 ** xref:admin/database.adoc[]
+
+//=======================================================================================
+
+* Tutorials
+** xref:tutorial/video-tutorial.adoc[]
+
+//=======================================================================================
+
+* How to
+** Export data
+*** xref:how-to/export-data/tradestation.adoc[]
 
 //=======================================================================================
 

@@ -1,0 +1,91 @@
+//=======================================================================================
+= Trading systems
+//=======================================================================================
+
+== Anatomy of a trading system
+
+In simple terms, a trading system is a computer program that sends orders to a broker and its purpose is to send the correct sequence of orders to maximize the profit. As shown in the diagram below, a trading system is characterized by:
+
+- A **data source** that provides data used to make decisions. Most common data consists of prices and volumes. Prices are received at regular time intervals as *bars* and each bar contains the *open*, *high*, *low* and *close* prices relative to that bar. Each trading system focuses on a specific market instrument to trade and the data source provides data for that instrument
+
+- A **broker** that will receive buy and sell orders relative to the instrument that the system is trading.
+
+- A **strategy** that implements the actual trading logic, mapping incoming data into buy/sell orders. The strategy is a computer program written in a programming language that can be general purpose (like Python and C#) or specifically designed for trading (like Easy/Power language and MetaTrader)
+
+- A **session** that specifies the time periods when the market is open (that is the orders are accepted by the broker). Inside these periods, the trading system is triggered at regular intervals defined by a **timeframe** (like every 5, 15, 30, 60 mins)
+
+image::concept/trading-system/anatomy.png[Anatomy of a trading system]
+
+NOTE: In the Algotiqa platform, the data source instrument and the broker instrument can be different. For example, the data source can provide data for the ES (which is the eMini S&P 500 standard contract) while the broker can receive orders for the MES (the micro contract of the eMini S&P 500). This helps because micro contracts are recent and have only few years of historical data. Makes sense to develop strategies using data from the full contract while sending orders to the micro contract.
+
+//=======================================================================================
+== Development stages
+//=======================================================================================
+
+The development of a trading system passes through several stages. While every stage requires consistent work from the user standpoint, the platform can heavily assist them in making the right decisions. These stages are depicted in the diagram below:
+
+image::concept/trading-system/development-steps.png[Development stages for a trading system]
+
+=== Development
+
+In the first stage, the user tries to find a proper strategy that can make some profit from the market. Usual approaches include trend following, mean reversion and bias, which are combined with some triggers (used to enforce entering or exiting conditions) over several timeframes (typically 5 mins, 15 mins, 30 mins, 60 mins, 1 day). It is up to the user to try different combinations until a proper strategy is found.
+
+The platform doesn't help much in finding the proper strategy but can help in validating the overall system:
+
+- The **performance window** can be used to view several metrics of the trading system, with both gross and net values/equities to verify the impact of costs
+- The **quality panel** helps in comparing the trading system's SQN (System Quality Number) against standard values used by traders and funds. It also shows how the system behaves in different market regimes, allowing to filter away those regimes that are bad for the system
+- The **simulation window** runs the Monte Carlo simulation and provides good estimates for drawdowns that can be expected by the system
+- The **trade analysis window** shows how trades evolve over time, providing hints on ways to implement trailing stops and increase profits
+
+CAUTION: The platform implements the SQN as (Sharpe Ratio)*Sqrt(number of trades). It doesn't calculate the real expectancy as in the original formula of Van Tharpe.
+
+=== Filtering
+
+=== Position sizing
+
+=== Portfolio construction
+
+
+//=======================================================================================
+== Modes of a trading system
+//=======================================================================================
+
+Modes are logical groupings of trading systems that reflect their lifecycle. There are 3 modes (**development**, **trading** and **archive**) and a trading system can be in only one of them.
+
+image::concept/trading-system/trading-modes.png[Modes of a trading system]
+
+
+=== Development mode
+
+When a user creates a new trading system, its mode is set to *development* and any aspect of it can be changed at will. After some development, when the user decides that the trading system is good enough, they can finalize the trading system, moving it to the **trading** mode.
+
+*Finalization* is the process that closes the development, making the trading system ready for trading.
+
+
+=== Trading mode
+
+When a trading system is moved to the **trading** mode, the trading engine starts to collect trades for it. In particular, the power flag (on/off) means:
+
+- **Off** : The trading system is *not live*, but it generates trades anyway. This is a particular status useful to monitor the system with real new data but acting like paper trading (orders are not sent to the broker). After a few months of monitoring, if the performance is satisfactory, the trading system can be turned on to go live
+
+- **On** : The trading system is considered *live* and orders are sent to the broker
+
+A trading system in this mode has limited editing capabilities.
+
+
+=== Archive mode
+
+A user moves a trading system to the **archive** mode when it has been traded in the past (live or paper) but now its performance is not good enough to justify its execution. Trading systems in this mode are not considered by the trading engine so their trades are not collected. Basically, this mode collects all systems that the user doesn't want to delete.
+
+When in this mode, a trading system has limited editing capabilities. The only fields that can be modified are:
+
+- Name
+- Strategy type
+- Overnight flag
+- Tags
+
+NOTE: A trading system in **archive** mode can always be moved back to the **trading** mode.
+
+//=======================================================================================
+== Trading system types
+//=======================================================================================
